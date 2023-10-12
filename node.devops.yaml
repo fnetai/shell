@@ -1,0 +1,7 @@
+targets:
+  - name: npm
+    enabled: true
+    params:
+      bin: fnet-shell
+      name: "@fnet/shell"
+      version: 0.1.9

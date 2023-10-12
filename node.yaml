@@ -1,0 +1,32 @@
+name: lib-shell
+
+s::features.rollup.iife: false
+s::features.app: false
+
+inputs:
+  - name: cmd    
+    type: string
+    required: true
+    description: The command to run
+  - name: wait
+    type: boolean
+    required: false
+    description: Wait for the command to finish in async mode
+    default: false
+    alias: w
+  - name: options.silent
+    type: boolean
+    required: false
+    description: Do not print the command output
+    default: false
+    alias: s
+  - name: options.cwd
+    type: string
+    required: false
+    description: The working directory to run the command in
+    alias: cwd
+  - name: options.env
+    type: object
+    required: false
+    description: The environment variables to set
+    alias: env
