@@ -1,4 +1,5 @@
 name: lib-shell
+npm::name: "@fnet/shell"
 
 s::features.rollup.iife: false
 s::features.app: false

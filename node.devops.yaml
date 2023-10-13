@@ -4,4 +4,4 @@ targets:
     params:
       bin: fnet-shell
       name: "@fnet/shell"
-      version: 0.1.9
+      version: 0.1.10

@@ -1,15 +1,32 @@
-# Analysis of 'lib-shell' Project
+# @fnet/shell Project Overview
 
-The 'lib-shell' project is an **advanced shell command execution utility** specifically built for JavaScript environments. It significantly simplifies the process of running external shell commands and handling their outputs within your JavaScript code.
+The **@fnet/shell** project is written as a module that provides an interface for executing shell commands directly from JavaScript code. It effectively integrates JavaScript applications with Unix-like shell interpreters, thereby extending the functionality and reach of JavaScript-based applications.
 
-### Key Features
+## Main Features
 
-- **Asynchronous Execution**: The 'lib-shell' allows for asynchronous execution of shell commands. This means you can run commands in the background and proceed with other tasks without waiting for the command to finish. You can choose to wait for the command to finish if necessary.
+The primary function of the project is to execute a provided shell command. This command can either be provided as a string directly or as part of a larger command object with additional properties defining execution specifics.
 
-- **Flexible Input**: The function can take either a simple string representing the shell command or a more detailed object that specifies the command, options, and a callback function.
+The core function of the project supports execution of shell commands:
 
-- **Comprehensive Output Handling**: The function returns a `Promise` that resolves to an object containing the result code, standard output, and standard error of the executed command. This makes it easy to handle both successful and failed command executions.
+- Synchronously, where the function will wait for the command to finish executing before returning,
+- Asynchronously, where it starts the command execution and returns immediately, optionally without waiting for the command to finish.
 
-- **Option Customizations**: You can customize various command execution options such as silencing the output, changing the working directory, setting the execution mode to asynchronous, specifying a callback function to execute after the command, and controlling whether an error should be thrown on command failure.
+Important options that can be provided within the command object include:
 
-Overall, the 'lib-shell' project is a powerful resource for executing shell commands within JavaScript code. It amplifies your control over command executions and makes the handling of output and errors a breeze. Its shiny features like **asynchronous execution** and **comprehensive output handling** make it a significant utility for developers using JavaScript to interact with the underlying system shell.
+1. **silent**: If the function should suppress command output.
+2. **cwd**: Changes the current working directory before running the command.
+3. **async**: Returns a child process.
+4. **and**: A callback to run after the command finishes.
+5. **fatal**: If true, throws an error if the command fails.
+
+## Returning Object 
+
+When a command is executed through the @fnet/shell project, it returns a **Promise** that resolves to an object containing:
+
+- `code`: The exit code of the shell command,
+- `stdout`: The standard output from the shell command,
+- `stderr`: The standard error from the shell command, if any.
+
+## Importance
+
+This Javascript project, by offering the ability to interact with the shell directly, drastically improves the functionality of a JavaScript application as it extends the functionality and capabilities that an application has access to. It can be particularly significant for software that needs to interact with the system on a lower level than what JavaScript natively allows, especially given how platform-agnostic the JavaScript language usually is.
