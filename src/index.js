@@ -9,8 +9,6 @@ import shell from 'shelljs';
  * @param {boolean} [args.options.silent=false] - If true, suppresses command output.
  * @param {string} [args.options.cwd] - Changes the current working directory before running the command.
  * @param {boolean} [args.options.async] - Returns a child process (useful for background tasks).
- * @param {Function} [args.options.and] - A callback to run after the command finishes.
- * @param {boolean} [args.options.fatal] - If true, throws an error if the command fails.
  * @param {boolean} [args.wait=true] - If false and the async option is set, the function will not wait for the command to finish.
  * @returns {Promise<Object>} - Returns an object containing result code (`code`), stdout (`stdout`), and stderr (`stderr`).
  */
