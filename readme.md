@@ -1,4 +1,4 @@
-# @fnet/shell Project Analysis
+# @fnet/shell
 
 The @fnet/shell project is essentially a library built on top of the 'shelljs' utility. This project enables Javascript developers to write scripts that can execute shell commands using Node.js.
 

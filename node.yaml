@@ -1,6 +1,8 @@
 name: lib-shell
 npm::name: "@fnet/shell"
 
+s::repo.url: https://gitlab.com/fnetai/shell.git
+
 s::features.rollup.iife: false
 s::features.app: false
 
