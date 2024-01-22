@@ -1,55 +1,34 @@
 import shell from 'shelljs';
 
 /**
- * Async function to execute a shell command.
+ * Executes a shell command asynchronously and returns the result.
+ * The function allows fine-grained control over the execution environment and output handling.
  * 
- * @param {Object|string} args - Command string or an object containing command details.
- * @param {string} args.cmd - The shell command to execute.
- * @param {Object} [args.options] - ShellJS execution options.
- * @param {boolean} [args.options.silent=false] - If true, suppresses command output.
- * @param {string} [args.options.cwd] - Changes the current working directory before running the command.
- * @param {boolean} [args.options.async] - Returns a child process (useful for background tasks).
- * @param {boolean} [args.wait=true] - If false and the async option is set, the function will not wait for the command to finish.
- * @returns {Promise<Object>} - Returns an object containing result code (`code`), stdout (`stdout`), and stderr (`stderr`).
+ * @param {Object|string} args - A command string or an object specifying the command and options.
+ * @param {string} [args.cmd] - The shell command to be executed.
+ * @param {Object} [args.options] - Options for executing the command.
+ * @param {boolean} [args.options.silent=false] - If true, suppresses the output of the command.
+ * @param {string} [args.options.cwd] - Sets the current working directory before executing the command.
+ * @param {boolean} [args.options.async] - If true, executes the command asynchronously.
+ * @param {boolean} [args.wait=true] - If false and options.async is true, the function will not wait for the command to complete.
+ * @returns {Promise<Object>} - A promise that resolves with an object containing the result code (`code`), standard output (`stdout`), and standard error (`stderr`).
  */
 export default async (args) => {
-    let cmd;
-    let options = { silent: false }; // Default options
-    let wait = args.wait !== false; // Default to true
-
-    if (typeof args === 'string') {
-        cmd = args;
-    } else if (args.cmd) {
-        cmd = args.cmd;
-        if (args.options) {
-            options = { ...options, ...args.options };
-        }
-    } else {
-        cmd = `echo "No command provided. Args received: ${JSON.stringify(args)}"`;
-    }
+    const defaultOptions = { silent: false };
+    const isStringArgs = typeof args === 'string';
+    const command = isStringArgs ? args : args.cmd || `echo "No command provided. Args received: ${JSON.stringify(args)}"`;
+    const options = isStringArgs ? defaultOptions : { ...defaultOptions, ...args.options };
+    const wait = args.wait !== false;
 
     if (options.async && !wait) {
-        shell.exec(cmd, options);
-        return Promise.resolve({ code: 0, stdout: 'Command is running in the background.', stderr: '', args });
-    } else {
-        return new Promise((resolve, reject) => {
-            shell.exec(cmd, options, (code, stdout, stderr) => {
-                if (code !== 0) {
-                    reject({
-                        code,
-                        stdout,
-                        stderr,
-                        args
-                    });
-                } else {
-                    resolve({
-                        code,
-                        stdout,
-                        stderr,
-                        args
-                    });
-                }
-            });
-        });
+        shell.exec(command, options);
+        return { code: 0, stdout: 'Command is running in the background.', stderr: '', args };
     }
-}
+
+    return new Promise((resolve, reject) => {
+        shell.exec(command, options, (code, stdout, stderr) => {
+            const result = { code, stdout, stderr, args };
+            code === 0 ? resolve(result) : reject(result);
+        });
+    });
+};
