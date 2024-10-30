@@ -1,17 +1,18 @@
 # @fnet/shell
 
-The @fnet/shell project is essentially a library built on top of the 'shelljs' utility. This project enables Javascript developers to write scripts that can execute shell commands using Node.js.
+The `@fnet/shell` project is a useful tool designed to help users execute shell commands within a Node.js environment. It provides a convenient way to run commands both synchronously and asynchronously, with the flexibility to configure command execution options. This tool is particularly handy for users who need to perform shell operations as part of their Node.js applications effortlessly.
 
-## Value and Features for End-users
+## How It Works
 
-The first and foremost strength of this project is that it allows **asynchronous command execution**. This gives the library an edge over traditional approaches to executing shell commands. With asynchronous executions, users can run multiple commands simultaneously, without blocking or waiting for each command to finish. This capability is extremely useful in building efficient and fast programs.
+`@fnet/shell` functions by allowing you to execute shell commands through JavaScript code. You can pass in either a simple command string or an object specifying the command and various options. The shell command is executed, and the results, such as the exit code, standard output, and standard error, are returned as a promise, providing a straightforward way to handle asynchronous command execution.
 
-Secondly, the library offers a great deal of **flexibility** to the user. It accepts both _strings_ and _objects_ as input commands besides offering a multitude of options like _silent execution_, _changing the working directory pre-execution_, and _not waiting for async tasks_, to customize the command execution as per the user's need. The 'silent' execution is especially useful when users want to suppress command output for cleaner console logs.
+## Key Features
 
-### Error Handling 
+- **Command Execution**: Easily execute shell commands through JavaScript within a Node.js environment.
+- **Asynchronous Support**: Enable asynchronous execution to run commands without blocking the Node.js main thread.
+- **Configurable Options**: Customize the execution environment and output handling, including working directory and silent mode.
+- **Promise-based Results**: Receive command results asynchronously, including the exit code, standard output, and standard error.
 
-Another important aspect of this library is its robust **error handling** mechanism. Whenever a shell command fails or encounters an issue, it doesn't just crash out; instead, it gives a detailed problem report inclusive of _the return code, stdout, stderr, and the original args_, aiding troubleshooting.
+## Conclusion
 
-### Beyond Standard ShellJS
-
-By extending the ShellJS library, the @fnet/shell project provides these **additional user-centric functionalities**, making shell command executions in Node.js more efficient and enjoyable for end-users like developers and system administrators. Its easy installation and usage also mean that anyone, even the non-tech savvy, can use it effectively.
+The `@fnet/shell` project provides a simple and efficient solution for integrating shell command execution into your Node.js applications. It offers flexibility in command execution and result handling, making it a practical tool for developers needing such functionality.
