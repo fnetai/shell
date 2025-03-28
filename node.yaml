@@ -1,10 +1,7 @@
 name: lib-shell
 
-ai::name: "@fnet/shell"
+ai::name: "@fnet/shelljs"
 
-s::repo.url: https://gitlab.com/fnetai/shell.git
-
-s::features.rollup.iife: false
-s::features.app: false
-
-input: g::file://fnet/input.yaml
+features:
+  app: false
+  cli: false

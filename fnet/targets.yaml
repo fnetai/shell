@@ -1,7 +1,6 @@
 npm-default:
   type: npm
   enabled: true
-  version: 0.1.15
+  version: 0.2.4
   params:
-    bin: fnet-shell
-    name: "@fnet/shell"
+    name: "@fnet/shelljs"
