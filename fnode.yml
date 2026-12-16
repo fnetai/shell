@@ -1,6 +1,7 @@
 name: lib-shell
 
 ai::name: "@fnet/shelljs"
+s::repo.url: https://github.com/fnetai/shell.git
 
 features:
   app: false
