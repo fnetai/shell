@@ -1,6 +1,6 @@
 import { test, expect } from 'bun:test';
 import os from 'node:os';
-import shell from '../.workspace/dist/default/esm/index.js';
+import shell from '../.workspace/bun/dist/default/esm/index.js';
 
 test('resolves { code, stdout, stderr } on exit 0 and forwards env/cwd', async () => {
   const res = await shell('printf "%s" "$FNET_SHELL_TEST_VAL"', {
